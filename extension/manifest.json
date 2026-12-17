@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Folia",
+  "version": "3.0.2",
+  "description": "Tek tıkla indir, zahmetsizce dönüştür. Opera sağ tık menüsü ile videoları, sesleri ve fotoğrafları doğrudan Folia uygulamasına gönderin.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "notifications",
+    "contextMenus",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:47821/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Folia",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "youtube-button.js"
+      ],
+      "css": [
+        "youtube-button.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

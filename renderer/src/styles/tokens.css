@@ -1,0 +1,67 @@
+:root,
+html[data-theme='dark'] {
+  /* folia Dark Mode — Orman Derinliği & Zümrüt Yaprak & Taze Filiz */
+  --bg-main: #062016;
+  --bg-sidebar: #082b1e;
+  --bg-control: #0d3828;
+  --bg-hover: #124432;
+  --bg-active: #16513c;
+
+  --line: rgba(236, 253, 245, 0.1);
+  --line-strong: rgba(236, 253, 245, 0.18);
+
+  --ink: #f8faf9;
+  --ink-2: #a5c8ba;
+  --ink-3: #6c9685;
+
+  --btn-primary-bg: #10b981;
+  --btn-primary-ink: #062016;
+  --btn-primary-hover: #34d399;
+
+  --signal: #34d399;
+  --signal-soft: rgba(52, 211, 153, 0.15);
+
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.15);
+  --err: #f87171;
+  --err-soft: rgba(248, 113, 113, 0.14);
+}
+
+html[data-theme='light'] {
+  /* folia Light Mode — Kırık Beyaz & Nane Sisi & Orman Derinliği */
+  --bg-main: #f8faf9;
+  --bg-sidebar: #f0f6f3;
+  --bg-control: #ffffff;
+  --bg-hover: #ecfdf5;
+  --bg-active: #ecfdf5;
+
+  --line: rgba(8, 43, 30, 0.09);
+  --line-strong: rgba(8, 43, 30, 0.18);
+
+  --ink: #082b1e;
+  --ink-2: #3a5e50;
+  --ink-3: #6d8d80;
+
+  --btn-primary-bg: #10b981;
+  --btn-primary-ink: #ffffff;
+  --btn-primary-hover: #059669;
+
+  --signal: #10b981;
+  --signal-soft: #ecfdf5;
+
+  --ok: #059669;
+  --ok-soft: #ecfdf5;
+  --err: #dc2626;
+  --err-soft: rgba(220, 38, 38, 0.1);
+}
+
+:root {
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI Variable Display', 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --titlebar-h: 40px;
+  --rail-w: 208px;
+  --inspector-w: 288px;
+}

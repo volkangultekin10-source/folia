@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hızlıİndir — Tek Komutla Video İndirici</title>
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icon.png" alt="Hızlıİndir" class="brand-icon" />
+        <div>
+          <h1>Hızlıİndir</h1>
+          <p class="subtitle">YouTube ve 1000+ siteden tek komutla anında indir</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="status-pill" id="serverStatus">
+          <span class="dot"></span>
+          <span id="statusText">Bağlanıyor...</span>
+        </div>
+        <button class="btn btn-ghost" id="openFolderBtn" title="İndirme klasörünü aç">
+          Klasörü Aç
+        </button>
+      </div>
+    </header>
+
+    <section class="card quick-download">
+      <form id="downloadForm" class="download-form">
+        <input
+          type="url"
+          id="urlInput"
+          placeholder="Video bağlantısını yapıştırın (YouTube, X, Instagram, TikTok, Vimeo...)"
+          required
+          autocomplete="off"
+        />
+        <select id="formatSelect" aria-label="Format">
+          <option value="mp4">Video (MP4)</option>
+          <option value="mp3">Ses (MP3)</option>
+        </select>
+        <select id="qualitySelect" aria-label="Kalite">
+          <option value="best">En İyi Kalite</option>
+          <option value="2160">4K (2160p)</option>
+          <option value="1080">1080p HD</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+        </select>
+        <button type="submit" class="btn btn-primary">İndir</button>
+      </form>
+      <div class="shortcuts-bar">
+        <span>Tarayıcı Kısayolları:</span>
+        <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> <span class="muted">Video (MP4)</span>
+        <span class="sep">•</span>
+        <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> <span class="muted">Ses (MP3)</span>
+      </div>
+    </section>
+
+    <div class="grid-layout">
+      <section class="card downloads-card">
+        <div class="card-header">
+          <h2>İndirmeler <span class="count-badge" id="downloadCount">0</span></h2>
+          <button class="btn btn-ghost btn-sm" id="clearFinishedBtn">Tamamlananları Temizle</button>
+        </div>
+        <div id="downloadsList" class="downloads-list">
+          <div class="empty-state">
+            Henüz indirme yok. YouTube'da gezerken <strong>Alt+Shift+D</strong> tuşlarına basın veya yukarıya bir link yapıştırın.
+          </div>
+        </div>
+      </section>
+
+      <aside class="card settings-card">
+        <div class="card-header">
+          <h2>Ayarlar</h2>
+        </div>
+
+        <form id="settingsForm" class="settings-form">
+          <label>
+            <span>İndirme Klasörü</span>
+            <input type="text" id="downloadDirInput" placeholder="C:\Users\...\Downloads\HizliIndir" />
+          </label>
+
+          <label>
+            <span>Varsayılan Format</span>
+            <select id="defaultFormatInput">
+              <option value="mp4">Video (MP4)</option>
+              <option value="mp3">Ses (MP3)</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Varsayılan Kalite</span>
+            <select id="defaultQualityInput">
+              <option value="best">En İyi Kalite</option>
+              <option value="2160">4K (2160p)</option>
+              <option value="1080">1080p HD</option>
+              <option value="720">720p</option>
+              <option value="480">480p</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Eşzamanlı İndirme Sayısı</span>
+            <select id="maxConcurrentInput">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-full">Ayarları Kaydet</button>
+        </form>
+
+        <div class="tools-box">
+          <h3>Altyapı Durumu</h3>
+          <div class="tool-row">
+            <span>yt-dlp</span>
+            <span id="ytdlpStatus" class="tool-badge">...</span>
+          </div>
+          <div class="tool-row">
+            <span>ffmpeg</span>
+            <span id="ffmpegStatus" class="tool-badge">...</span>
+          </div>
+          <button class="btn btn-ghost btn-full btn-sm" id="updateYtdlpBtn">
+            yt-dlp Güncelle
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

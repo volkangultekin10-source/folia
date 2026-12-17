@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folia</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="head">
+      <div class="head-left">
+        <img src="icons/icon48.png" alt="Folia" class="logo" />
+        <div>
+          <h1>Folia</h1>
+          <div class="status" id="statusRow">
+            <span class="dot"></span>
+            <span id="statusLabel">Kontrol ediliyor...</span>
+          </div>
+        </div>
+      </div>
+      <button class="icon-btn" id="openDashboardBtn" title="Folia’yı Aç">↗</button>
+    </header>
+
+    <div id="offlineBanner" class="offline-banner hidden">
+      Folia uygulaması kapalı görünüyor. Klasörden <strong>Baslat.bat</strong> dosyasını çalıştırın.
+    </div>
+
+    <section class="current-tab">
+      <div class="tab-label">Aktif Sekme</div>
+      <div class="tab-title" id="tabTitle">Yükleniyor...</div>
+      <div class="tab-url" id="tabUrl"></div>
+    </section>
+
+    <section class="controls">
+      <div class="quality-row">
+        <label for="qualitySelect">Video Kalitesi</label>
+        <select id="qualitySelect">
+          <option value="best">En İyi (Varsayılan)</option>
+          <option value="2160">4K (2160p)</option>
+          <option value="1080">1080p HD</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+        </select>
+      </div>
+
+      <div class="action-buttons">
+        <button id="downloadMp4Btn" class="btn btn-primary">
+          Video İndir (MP4)
+        </button>
+        <button id="downloadMp3Btn" class="btn btn-secondary">
+          Ses İndir (MP3)
+        </button>
+      </div>
+    </section>
+
+    <section class="recent">
+      <div class="recent-head">
+        <span>Son İndirmeler</span>
+        <button id="openFolderBtn" class="link-btn">Klasörü Aç</button>
+      </div>
+      <div id="recentList" class="recent-list">
+        <div class="empty">Henüz indirme yok.</div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>Herhangi bir videoda sağ tık → Folia</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

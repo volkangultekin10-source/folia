@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+website/node_modules/
+
+# Environment & Vercel local config (never commit secrets/tokens)
+.env
+.env.*
+website/.env
+website/.env.*
+.vercel/
+website/.vercel/
+
+# Build & Release outputs (published via GitHub Releases)
+dist-electron/
+dist-electron-build/
+dist-renderer/
+website/dist/
+release/
+
+# Large bundled CLI binaries (>100 MB - kept outside git)
+bin/*.exe
+
+# Local runtime/legacy server user data
+server/data/
+
+# OS, logs & temporary files
+*.log
+*.tmp
+*.part
+.DS_Store
+Thumbs.db
+.taste-skill/
+website/.taste-skill/
+
