@@ -1,6 +1,6 @@
 import React from 'react';
 import { FoliaLogo } from './FoliaMark';
-import { DRIVE_ARCHIVE_URL } from '../content';
+import { GITHUB_RELEASES_URL } from '../content';
 
 export default function Footer({ t, release }) {
   const version = release?.version || '3.0.1';
@@ -19,7 +19,7 @@ export default function Footer({ t, release }) {
           <a href="#araclar">{t.nav.tools}</a>
           <a href="#kurulum">{t.nav.install}</a>
           <a href="#indir">{t.nav.download}</a>
-          <a href={DRIVE_ARCHIVE_URL} target="_blank" rel="noopener noreferrer">
+          <a href={GITHUB_RELEASES_URL} target="_blank" rel="noopener noreferrer">
             {t.footer.archiveLabel}
           </a>
         </div>

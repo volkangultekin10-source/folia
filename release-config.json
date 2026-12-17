@@ -1,6 +1,9 @@
 {
+  "provider": "github",
+  "githubRepo": "volkangultekin10-source/folia",
+  "releasesPageUrl": "https://github.com/volkangultekin10-source/folia/releases",
+  "updateFeedUrl": "https://github.com/volkangultekin10-source/folia/releases/latest/download/latest.json",
   "releasesFolderId": "1J478hdHj3f1odfyZp8hiqNeoN99v6gre",
   "releasesFolderUrl": "https://drive.google.com/drive/folders/1J478hdHj3f1odfyZp8hiqNeoN99v6gre",
-  "manifestFileId": "1oGcKkV9SKUIxQjCB1vja8LpIzQuah_DS",
-  "updateFeedUrl": "https://drive.usercontent.google.com/download?id=1oGcKkV9SKUIxQjCB1vja8LpIzQuah_DS&export=download"
+  "manifestFileId": "1oGcKkV9SKUIxQjCB1vja8LpIzQuah_DS"
 }

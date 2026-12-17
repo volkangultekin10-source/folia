@@ -1,5 +1,5 @@
-export const DRIVE_ARCHIVE_URL =
-  'https://drive.google.com/drive/folders/1J478hdHj3f1odfyZp8hiqNeoN99v6gre';
+export const GITHUB_REPO_URL = 'https://github.com/volkangultekin10-source/folia';
+export const GITHUB_RELEASES_URL = 'https://github.com/volkangultekin10-source/folia/releases';
 
 export const CONTENT = {
   tr: {
@@ -29,13 +29,13 @@ export const CONTENT = {
         {
           id: 'downloader',
           step: '01',
-          tag: 'Video ve Ses',
-          title: 'Tek tıkla video veya MP3 indir',
-          body: 'YouTube, X, Instagram veya TikTok bağlantısını yapıştırın. İsterseniz Opera veya Chrome içindeyken videoya sağ tıklayıp doğrudan Folia’ya gönderin.',
+          tag: 'Video, Ses ve Fotoğraf',
+          title: 'Tek tıkla video, MP3 veya fotoğraf indir',
+          body: 'YouTube, X, Instagram veya TikTok bağlantısını yapıştırın. Videoları video klasörüne, fotoğrafları ise otomatik olarak ayrı bir fotoğraf klasörüne kaydeder.',
           bullets: [
             '4K’ya kadar MP4 video veya sadece MP3 / M4A / FLAC ses',
-            'Türkçe ve İngilizce altyazıyı videonun içine gömme',
-            'Opera ve Chrome çerez desteği ile sorunsuz indirme'
+            'Orijinal, JPG, PNG veya WebP olarak fotoğraf indirme (ayrı klasörde)',
+            'Opera ve Chrome sağ tık menüsü + çerez desteği'
           ],
           image: '/screens/downloader.webp',
           alt: 'Folia İndirici ekranı'
@@ -125,7 +125,7 @@ export const CONTENT = {
       items: [
         {
           name: 'İndirici',
-          desc: 'Videoları ve müzikleri en yüksek kalitede ya da seçtiğiniz çözünürlükte bilgisayarınıza kaydeder.'
+          desc: 'Videoları ve müzikleri indirir; fotoğrafları ise ayrı bir fotoğraf klasörüne orijinal kalitede kaydeder.'
         },
         {
           name: 'Dönüştür',
@@ -249,7 +249,7 @@ export const CONTENT = {
       extDesc:
         'Opera, Chrome, Edge ve Brave sağ tık menüsüne "Folia ile İndir" seçeneğini ve YouTube indirme butonunu ekler.',
       extBtn: 'Eklenti Paketini İndir',
-      driveArchiveBtn: 'Google Drive Sürüm Klasörünü Aç',
+      driveArchiveBtn: 'GitHub Releases Sayfasını Aç',
       checksumToggleShow: 'SHA-256 güvenlik doğrulama kodlarını göster',
       checksumToggleHide: 'SHA-256 güvenlik doğrulama kodlarını gizle',
       copyBtn: 'Kodu Kopyala',
@@ -284,7 +284,7 @@ export const CONTENT = {
     footer: {
       tagline: 'Tek tıkla indir, zahmetsizce dönüştür. Windows için yerel medya ve dosya stüdyosu.',
       linksTitle: 'Sayfalar',
-      archiveLabel: 'Google Drive Arşivi',
+      archiveLabel: 'GitHub & Sürümler',
       rightNote: 'Tüm dönüştürme ve düzenleme işlemleri bilgisayarınızda yerel olarak gerçekleşir.'
     }
   },
@@ -315,13 +315,13 @@ export const CONTENT = {
         {
           id: 'downloader',
           step: '01',
-          tag: 'Video & Audio',
-          title: 'Download video or MP3 in one click',
-          body: 'Paste a link from YouTube, X, Instagram, or TikTok, or right-click any video right inside Opera or Chrome to send it straight to Folia.',
+          tag: 'Video, Audio & Photos',
+          title: 'Download video, MP3, or photos in one click',
+          body: 'Paste a link from YouTube, X, Instagram, or TikTok, or right-click media in Opera or Chrome. Videos and photos stay neatly organized in separate folders.',
           bullets: [
             'MP4 video up to 4K or pure audio in MP3, M4A, and FLAC',
-            'Embed Turkish and English subtitles into the video file',
-            'Built-in Opera and Chrome cookie support when sites ask for sign-in'
+            'Save photos as Original, JPG, PNG, or WebP in a separate photo folder',
+            'Built-in Opera and Chrome right-click menus and cookie support'
           ],
           image: '/screens/downloader.webp',
           alt: 'Folia Downloader window'
@@ -411,7 +411,7 @@ export const CONTENT = {
       items: [
         {
           name: 'Downloader',
-          desc: 'Save videos up to 4K or extract MP3 audio tracks directly to your chosen folder.'
+          desc: 'Save videos up to 4K, extract MP3 audio, and store photos in a dedicated separate folder.'
         },
         {
           name: 'Convert',
@@ -535,7 +535,7 @@ export const CONTENT = {
       extDesc:
         'Adds the right-click Folia download menu and YouTube download buttons to Opera, Chrome, Edge, and Brave.',
       extBtn: 'Download Extension',
-      driveArchiveBtn: 'Open Google Drive Release Archive',
+      driveArchiveBtn: 'Open GitHub Releases',
       checksumToggleShow: 'Show SHA-256 verification checksums',
       checksumToggleHide: 'Hide SHA-256 verification checksums',
       copyBtn: 'Copy Hash',
@@ -570,7 +570,7 @@ export const CONTENT = {
     footer: {
       tagline: 'Download in one click, convert effortlessly. Local media and file studio for Windows.',
       linksTitle: 'Navigation',
-      archiveLabel: 'Google Drive Releases',
+      archiveLabel: 'GitHub & Releases',
       rightNote: 'All file conversions and edits stay strictly on your own computer.'
     }
   }

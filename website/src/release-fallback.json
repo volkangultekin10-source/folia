@@ -1,25 +1,25 @@
 {
   "app": "folia",
-  "version": "3.0.2",
-  "publishedAt": "2026-12-17T10:48:12.300Z",
-  "notes": "Folia v3.0.2: Fotoğraf indirme özelliği (Orijinal/JPG/PNG/WebP), videolardan ayrı fotoğraf indirme klasörü ve Opera/Chrome sağ tıkla fotoğraf indirme desteği.",
-  "releasePageUrl": "https://drive.google.com/drive/folders/1eC0sBanPe88ObdF1z4tr9id4Nff3QUdU",
+  "version": "3.0.3",
+  "publishedAt": "2026-12-17T12:46:53.408Z",
+  "notes": "Folia v3.0.3: GitHub Releases altyapısına geçildi. Web sitesinden tek tıkla doğrudan kurulum indirme, daha hızlı otomatik güncelleme ve ayrı klasöre fotoğraf indirme desteği.",
+  "releasePageUrl": "https://github.com/volkangultekin10-source/folia/releases/tag/v3.0.3",
   "setup": {
-    "name": "Folia Setup 3.0.2.exe",
-    "url": "https://drive.usercontent.google.com/download?id=1Sir4w85KG3v2GsOIQZclwEkqt-6054Pd&export=download",
-    "size": 289734156,
-    "sha256": "9c6958e8bed4e44a487767f135d13de440a2e5077d626ce145473a1442e2650d"
+    "name": "Folia Setup 3.0.3.exe",
+    "url": "https://github.com/volkangultekin10-source/folia/releases/download/v3.0.3/Folia.Setup.3.0.3.exe",
+    "size": 289734270,
+    "sha256": "cf713064860af67421a66f9c1c792217334097f1ee9f742a782889e9f2775371"
   },
   "portable": {
-    "name": "Folia 3.0.2.exe",
-    "url": "https://drive.usercontent.google.com/download?id=1KXNoSX8cRIfU1RXIhKe23KrZRbPyuFxk&export=download",
-    "size": 262815647,
-    "sha256": "fbb0309da61b63b41603f7a3817f4001c1aa8168d0f56cfac6ba629a649a16d2"
+    "name": "Folia 3.0.3.exe",
+    "url": "https://github.com/volkangultekin10-source/folia/releases/download/v3.0.3/Folia.3.0.3.exe",
+    "size": 262817976,
+    "sha256": "9a2b1b1dd26d73b451e788bbfa107b22b508cb8f69d7f92badae2ecf2996ae0b"
   },
   "extension": {
-    "name": "folia-tarayici-eklentisi-v3.0.2.zip",
-    "url": "https://drive.usercontent.google.com/download?id=1HXaG5V0LOKvT-yjX4yoHZ6_3gsIl-l8W&export=download",
+    "name": "folia-tarayici-eklentisi-v3.0.3.zip",
+    "url": "https://github.com/volkangultekin10-source/folia/releases/download/v3.0.3/folia-tarayici-eklentisi-v3.0.3.zip",
     "size": 26359,
-    "sha256": "6e4d5ac4c0cf7120d4088d61bb2fa40334b3a1fa9bc3ee5df5998f05f8963494"
+    "sha256": "2f7c07c959f92b11929ad4d7e867d86ea2e105eb02b776f49ec15a018f02240c"
   }
 }

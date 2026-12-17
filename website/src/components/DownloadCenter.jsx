@@ -9,7 +9,7 @@ import {
   ChevronDown,
   ChevronUp
 } from 'lucide-react';
-import { DRIVE_ARCHIVE_URL, formatBytes } from '../content';
+import { GITHUB_RELEASES_URL, formatBytes } from '../content';
 
 export default function DownloadCenter({ t, lang, release, isLiveFeed }) {
   const [showChecksums, setShowChecksums] = useState(false);
@@ -78,7 +78,7 @@ export default function DownloadCenter({ t, lang, release, isLiveFeed }) {
               <span>{setup.name || `Folia Setup ${version}.exe`}</span>
               {setup.size > 0 && <span>{formatBytes(setup.size)}</span>}
             </div>
-            <a href={setup.url || DRIVE_ARCHIVE_URL} className="btn btn-primary dl-btn">
+            <a href="/api/download?asset=setup" className="btn btn-primary dl-btn">
               <Download size={16} />
               {t.downloads.setupBtn}
             </a>
@@ -97,7 +97,7 @@ export default function DownloadCenter({ t, lang, release, isLiveFeed }) {
               <span>{portable.name || `Folia ${version}.exe`}</span>
               {portable.size > 0 && <span>{formatBytes(portable.size)}</span>}
             </div>
-            <a href={portable.url || DRIVE_ARCHIVE_URL} className="btn btn-secondary-dark dl-btn">
+            <a href="/api/download?asset=portable" className="btn btn-secondary-dark dl-btn">
               <Download size={16} />
               {t.downloads.portableBtn}
             </a>
@@ -116,7 +116,7 @@ export default function DownloadCenter({ t, lang, release, isLiveFeed }) {
               <span>{extension.name || `folia-tarayici-eklentisi-v${version}.zip`}</span>
               {extension.size > 0 && <span>{formatBytes(extension.size)}</span>}
             </div>
-            <a href={extension.url || DRIVE_ARCHIVE_URL} className="btn btn-secondary-dark dl-btn">
+            <a href="/api/download?asset=extension" className="btn btn-secondary-dark dl-btn">
               <Download size={16} />
               {t.downloads.extBtn}
             </a>
@@ -135,7 +135,7 @@ export default function DownloadCenter({ t, lang, release, isLiveFeed }) {
           </button>
 
           <a
-            href={release?.releasePageUrl || DRIVE_ARCHIVE_URL}
+            href={release?.releasePageUrl || GITHUB_RELEASES_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-ghost-light btn-sm"

@@ -1,5 +1,5 @@
 const LIVE_FEED_URL =
-  'https://drive.usercontent.google.com/download?id=1oGcKkV9SKUIxQjCB1vja8LpIzQuah_DS&export=download';
+  'https://github.com/volkangultekin10-source/folia/releases/latest/download/latest.json';
 
 export default async function handler(req, res) {
   const controller = new AbortController();

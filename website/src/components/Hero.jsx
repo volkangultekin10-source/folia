@@ -3,8 +3,8 @@ import { Download, ArrowDown } from 'lucide-react';
 import { formatBytes } from '../content';
 
 export default function Hero({ t, release }) {
-  const setupUrl = release?.setup?.url || '#indir';
-  const version = release?.version || '3.0.1';
+  const setupUrl = '/api/download?asset=setup';
+  const version = release?.version || '3.0.3';
   const setupSize = release?.setup?.size ? formatBytes(release.setup.size) : '276 MB';
 
   return (

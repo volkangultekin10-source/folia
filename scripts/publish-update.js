@@ -12,7 +12,8 @@ function parseArgs(argv) {
     bump: null,
     notes: '',
     skipBuild: false,
-    updateExisting: false
+    updateExisting: false,
+    noDriveMirror: false
   };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
@@ -26,6 +27,8 @@ function parseArgs(argv) {
       opts.skipBuild = true;
     } else if (a === '--update-existing') {
       opts.updateExisting = true;
+    } else if (a === '--no-drive-mirror') {
+      opts.noDriveMirror = true;
     }
   }
   return opts;
@@ -61,6 +64,37 @@ function runNpm(scriptName) {
   }
 }
 
+function resolveGhBinary() {
+  if (process.platform === 'win32') {
+    const fallback = 'C:\\Program Files\\GitHub CLI\\gh.exe';
+    try {
+      execFileSync('gh', ['--version'], { stdio: 'ignore' });
+      return 'gh';
+    } catch (_) {
+      if (fs.existsSync(fallback)) {
+        return fallback;
+      }
+    }
+  }
+  return 'gh';
+}
+
+function runGh(args, allowFailure = false) {
+  const ghBin = resolveGhBinary();
+  try {
+    const out = execFileSync(ghBin, args, {
+      cwd: rootDir,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe']
+    });
+    return String(out || '').trim();
+  } catch (err) {
+    if (allowFailure) return null;
+    const detail = String(err.stderr || err.stdout || err.message || '').trim();
+    throw new Error(detail ? `gh ${args[0]} hatasi: ${detail}` : err.message);
+  }
+}
+
 function sleepSync(ms) {
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
@@ -91,27 +125,6 @@ function runGdrive(args, retriesLeft = 3) {
   }
 }
 
-function extractDriveId(output) {
-  if (!output) return null;
-  try {
-    const parsed = JSON.parse(output);
-    if (parsed && typeof parsed === 'object' && parsed.id) {
-      return String(parsed.id);
-    }
-  } catch (_) {
-    // fallback to plain-text ID format
-  }
-  const match = output.match(/\(ID:\s*([A-Za-z0-9_-]+)\)/);
-  return match ? match[1] : null;
-}
-
-function listDriveFolder(folderId) {
-  const raw = runGdrive(['readonly', 'ls', folderId, '--json']);
-  if (!raw) return [];
-  const parsed = JSON.parse(raw);
-  return Array.isArray(parsed) ? parsed : [];
-}
-
 function parseSha256Sums(filePath) {
   const map = new Map();
   if (!fs.existsSync(filePath)) return map;
@@ -127,8 +140,11 @@ function parseSha256Sums(filePath) {
   return map;
 }
 
-function driveDownloadUrl(fileId) {
-  return `https://drive.usercontent.google.com/download?id=${fileId}&export=download`;
+function normalizeAssetKey(name) {
+  return String(name || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '.');
 }
 
 function main() {
@@ -138,6 +154,11 @@ function main() {
     throw new Error('release-config.json bulunamadi.');
   }
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+  const githubRepo = config.githubRepo;
+  if (!githubRepo) {
+    throw new Error('release-config.json icinde "githubRepo" tanimli olmali (orn. owner/folia).');
+  }
+
   const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
 
   if (opts.bump) {
@@ -154,6 +175,9 @@ function main() {
   }
 
   const version = pkg.version;
+  const tagName = `v${version}`;
+  const releaseTitle = `Folia v${version}`;
+  const releaseNotes = opts.notes || `Folia v${version}`;
   const releaseFolderName = `folia-v${version}`;
   const releaseDir = path.join(rootDir, 'release', releaseFolderName);
 
@@ -165,78 +189,62 @@ function main() {
   const setupName = `Folia Setup ${version}.exe`;
   const portableName = `Folia ${version}.exe`;
   const extZipName = `folia-tarayici-eklentisi-v${version}.zip`;
-  const filesToUpload = [
-    setupName,
-    portableName,
-    extZipName,
-    'KURULUM.txt',
-    'SHA256SUMS.txt'
-  ];
+  const filesToUpload = [setupName, portableName, extZipName, 'KURULUM.txt', 'SHA256SUMS.txt'];
+  const filePaths = filesToUpload.map((fname) => {
+    const full = path.join(releaseDir, fname);
+    if (!fs.existsSync(full)) {
+      throw new Error(`Eksik dagitim dosyasi: ${full}`);
+    }
+    return full;
+  });
 
-  console.log(`\nGoogle Drive klasoru kontrol ediliyor: ${releaseFolderName}`);
-  const rootItems = listDriveFolder(config.releasesFolderId);
-  const existingFolder = rootItems.find(
-    (item) =>
-      item &&
-      item.name === releaseFolderName &&
-      item.mimeType === 'application/vnd.google-apps.folder'
+  console.log(`\nGitHub Release kontrol ediliyor (${githubRepo} @ ${tagName})...`);
+  const existingJson = runGh(
+    ['release', 'view', tagName, '--repo', githubRepo, '--json', 'tagName'],
+    true
   );
 
-  let versionFolderId;
-  if (existingFolder) {
+  if (existingJson) {
     if (!opts.updateExisting) {
       throw new Error(
-        `Drive uzerinde "${releaseFolderName}" klasoru zaten var. Uzerine yazmak icin --update-existing veya yeni surum icin --bump patch ekleyin.`
+        `GitHub uzerinde "${tagName}" surumu zaten var. Uzerine yazmak icin --update-existing veya yeni surum icin --bump patch ekleyin.`
       );
     }
-    versionFolderId = existingFolder.id;
-    console.log(`Mevcut klasor kullaniliyor: ${releaseFolderName} (${versionFolderId})`);
+    console.log(`Mevcut surum guncelleniyor (--clobber): ${tagName}`);
+    runGh(['release', 'upload', tagName, ...filePaths, '--clobber', '--repo', githubRepo]);
+    runGh(['release', 'edit', tagName, '--title', releaseTitle, '--notes', releaseNotes, '--repo', githubRepo]);
   } else {
-    const mkdirOut = runGdrive([
-      'mutate',
-      'mkdir',
-      releaseFolderName,
-      '--parent',
-      config.releasesFolderId,
-      '--json'
+    console.log(`Yeni GitHub Release olusturuluyor: ${tagName}`);
+    runGh([
+      'release',
+      'create',
+      tagName,
+      ...filePaths,
+      '--repo',
+      githubRepo,
+      '--title',
+      releaseTitle,
+      '--notes',
+      releaseNotes
     ]);
-    versionFolderId = extractDriveId(mkdirOut);
-    if (!versionFolderId) {
-      throw new Error(`Drive klasor ID'si alinamadi: ${mkdirOut}`);
-    }
-    console.log(`Klasor olusturuldu: ${releaseFolderName} (${versionFolderId})`);
   }
 
-  const existingFiles = listDriveFolder(versionFolderId);
-  const existingByName = new Map(existingFiles.map((f) => [f.name, f]));
-  const uploadedIds = new Map();
-
-  for (const fname of filesToUpload) {
-    const localFile = path.join(releaseDir, fname);
-    if (!fs.existsSync(localFile)) {
-      throw new Error(`Eksik dagitim dosyasi: ${localFile}`);
-    }
-
-    const existing = existingByName.get(fname);
-    if (existing) {
-      console.log(`Guncelleniyor (in-place): ${fname} -> ${existing.id}`);
-      runGdrive(['mutate', 'update', existing.id, localFile]);
-      uploadedIds.set(fname, existing.id);
-    } else {
-      console.log(`Yukleniyor: ${fname}`);
-      const upOut = runGdrive([
-        'mutate',
-        'upload',
-        localFile,
-        '--parent',
-        versionFolderId,
-        '--json'
-      ]);
-      const fileId = extractDriveId(upOut);
-      if (!fileId) {
-        throw new Error(`${fname} icin dosya ID'si alinamadi: ${upOut}`);
-      }
-      uploadedIds.set(fname, fileId);
+  // GitHub converts spaces in uploaded asset filenames to dots in download URLs;
+  // inspect actual assets from GitHub to guarantee exact matching URLs.
+  const releaseMetaRaw = runGh([
+    'release',
+    'view',
+    tagName,
+    '--repo',
+    githubRepo,
+    '--json',
+    'url,assets'
+  ]);
+  const releaseMeta = JSON.parse(releaseMetaRaw);
+  const assetsByKey = new Map();
+  for (const asset of releaseMeta.assets || []) {
+    if (asset && asset.name) {
+      assetsByKey.set(normalizeAssetKey(asset.name), asset);
     }
   }
 
@@ -244,11 +252,14 @@ function main() {
   const buildAssetEntry = (fname) => {
     const fullPath = path.join(releaseDir, fname);
     const stat = fs.statSync(fullPath);
-    const id = uploadedIds.get(fname);
+    const remoteAsset = assetsByKey.get(normalizeAssetKey(fname));
+    const url =
+      (remoteAsset && remoteAsset.url) ||
+      `https://github.com/${githubRepo}/releases/download/${tagName}/${fname.replace(/\s+/g, '.')}`;
     return {
       name: fname,
-      url: driveDownloadUrl(id),
-      size: stat.size,
+      url,
+      size: (remoteAsset && Number(remoteAsset.size)) || stat.size,
       sha256: shaMap.get(fname) || null
     };
   };
@@ -257,8 +268,8 @@ function main() {
     app: 'folia',
     version,
     publishedAt: new Date().toISOString(),
-    notes: opts.notes || `Folia v${version}`,
-    releasePageUrl: `https://drive.google.com/drive/folders/${versionFolderId}`,
+    notes: releaseNotes,
+    releasePageUrl: releaseMeta.url || `https://github.com/${githubRepo}/releases/tag/${tagName}`,
     setup: buildAssetEntry(setupName),
     portable: buildAssetEntry(portableName),
     extension: buildAssetEntry(extZipName)
@@ -268,26 +279,35 @@ function main() {
   const latestJsonStr = JSON.stringify(latestManifest, null, 2) + '\n';
   fs.writeFileSync(latestLocalPath, latestJsonStr, 'utf8');
 
+  console.log('\nlatest.json GitHub Release uzerine yukleniyor...');
+  runGh(['release', 'upload', tagName, latestLocalPath, '--clobber', '--repo', githubRepo]);
+
   const websiteFallbackPath = path.join(rootDir, 'website', 'src', 'release-fallback.json');
   if (fs.existsSync(path.dirname(websiteFallbackPath))) {
     fs.writeFileSync(websiteFallbackPath, latestJsonStr, 'utf8');
   }
 
-  console.log(`\nlatest.json guncelleniyor -> ${config.manifestFileId}`);
-  runGdrive([
-    'mutate',
-    'update',
-    config.manifestFileId,
-    latestLocalPath,
-    '--mime-type',
-    'application/json'
-  ]);
+  if (!opts.noDriveMirror && config.manifestFileId) {
+    try {
+      console.log(`\nEski surumlerin gecisi icin Drive latest.json aynalaniyor -> ${config.manifestFileId}`);
+      runGdrive([
+        'mutate',
+        'update',
+        config.manifestFileId,
+        latestLocalPath,
+        '--mime-type',
+        'application/json'
+      ]);
+    } catch (err) {
+      console.warn(`Uyari: Drive latest.json aynalama basarisiz (GitHub Release basarili): ${err.message}`);
+    }
+  }
 
   console.log('\nGuncelleme basariyla yayinlandi!');
-  console.log(`  Surum:            v${version}`);
-  console.log(`  Surum klasoru:    ${latestManifest.releasePageUrl}`);
-  console.log(`  Ana arsiv:        ${config.releasesFolderUrl}`);
-  console.log(`  Feed URL:         ${config.updateFeedUrl}`);
+  console.log(`  Surum:            ${tagName}`);
+  console.log(`  GitHub Release:   ${latestManifest.releasePageUrl}`);
+  console.log(`  Setup URL:        ${latestManifest.setup.url}`);
+  console.log(`  Feed URL:         https://github.com/${githubRepo}/releases/latest/download/latest.json`);
 }
 
 try {

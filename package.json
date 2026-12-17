@@ -1,6 +1,6 @@
 {
   "name": "folia",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "author": "folia",
   "description": "folia — Tek tıkla indir, zahmetsizce dönüştür. Yerel medya, PDF ve düzenleme aracı.",
   "main": "electron/main.js",

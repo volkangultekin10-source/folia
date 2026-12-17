@@ -9,7 +9,7 @@ const { URL } = require('url');
 const { spawn } = require('child_process');
 
 const DEFAULT_UPDATE_URL =
-  'https://drive.usercontent.google.com/download?id=1oGcKkV9SKUIxQjCB1vja8LpIzQuah_DS&export=download';
+  'https://github.com/volkangultekin10-source/folia/releases/latest/download/latest.json';
 
 function compareVersions(a, b) {
   const clean = (v) =>

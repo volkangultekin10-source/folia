@@ -355,8 +355,8 @@ export const STRINGS = {
       autoCheck: 'Açılışta uygulama güncellemelerini otomatik denetle',
       autoCheckDesc: 'Yeni sürüm yayınlandığında uygulama içinde bildirim gösterir.',
       feedUrlLabel: 'Güncelleme kaynağı URL',
-      feedUrlDesc: 'Boş bırakılırsa varsayılan resmi Google Drive kaynağı kullanılır (GitHub Releases JSON da desteklenir).',
-      feedDefaultPlaceholder: 'Varsayılan (Google Drive)',
+      feedUrlDesc: 'Boş bırakılırsa varsayılan resmi GitHub Releases kaynağı kullanılır.',
+      feedDefaultPlaceholder: 'Varsayılan (GitHub Releases)',
       saveUrlBtn: 'Kaydet',
       resetUrlBtn: 'Varsayılana Sıfırla'
     }
@@ -716,8 +716,8 @@ export const STRINGS = {
       autoCheck: 'Check for app updates automatically on launch',
       autoCheckDesc: 'Shows an in-app banner whenever a new release is published.',
       feedUrlLabel: 'Update feed URL',
-      feedUrlDesc: 'Leave empty to use the official Google Drive feed (GitHub Releases JSON also supported).',
-      feedDefaultPlaceholder: 'Default (Google Drive)',
+      feedUrlDesc: 'Leave empty to use the official GitHub Releases feed.',
+      feedDefaultPlaceholder: 'Default (GitHub Releases)',
       saveUrlBtn: 'Save',
       resetUrlBtn: 'Reset to Default'
     }
